@@ -9,12 +9,13 @@ for t in tasks:
     t0 = time.time()
     errored = False
     try:
-        answer, steps = run(t["prompt"])
+        answer, steps, trace = run(t["prompt"])
     except Exception as e:
-        answer, steps, errored = None, 0, True
+        answer, steps, errored, trace = None, 0, True, []
         print(f"  !! {t['id']} raised {type(e).__name__}: {e}")
     secs = round(time.time() - t0, 1)
-
+    if t["id"] == "t11":
+        print("t11 error path fired:", any(s["is_error"] for s in trace))
     kind = t["assert"]
     if kind == "numeric":
         try:

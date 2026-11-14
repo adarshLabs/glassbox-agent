@@ -30,6 +30,7 @@ def run(question):
     llm = get_llm()
     step = 0
     final_answer = None
+    trace = []
     while step< MAX_STEPS:
         response = llm.complete(SYSTEM, messages)
 
@@ -41,8 +42,13 @@ def run(question):
 
         if response.startswith("TOOL"):
             expr = response.split("ARGS:", 1)[1].strip().splitlines()[0].strip()
-
             result = calculator(expr)
+            trace.append({
+                "step": step,
+                "expr": expr,
+                "observation": result, 
+                "is_error": result.strip().lower().startswith("error")
+            })
 
             messages.append({
                 "role":"assistant",
@@ -56,9 +62,9 @@ def run(question):
 
         step += 1
 
-    return final_answer, step
+    return final_answer, step, trace
 
 
 if __name__=="__main__":
-    ans, steps = run("What is 8% of today's USD to INR exchange rate?")
+    ans, steps, trace = run("What is 8% of today's USD to INR exchange rate?")
     print(ans, steps)

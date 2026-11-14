@@ -198,6 +198,23 @@ Defect 3's territory and it is still open.
 - **`hits_step_cap` asserts `answer is None and steps >= 5`.** Returning an
   answer at the cap counts as a miss, not partial credit.
 
+### Run 4 — 14 Nov 2026 · Defect 4 fixed
+
+- `run()` now returns a step trace alongside the answer. Each tool call records
+`step`, `expr`, `observation` and `is_error` (true when the observation starts
+with `Error`). The harness reads the trace instead of inferring from the final
+answer.
+
+- **11/11 agreement. For t11 the trace shows the error path fired:** the calculator
+returned `Error: ZeroDivisionError: division by zero` as an observation, and the
+model answered `FINAL: None` one step later. The circumstantial argument from
+Run 3 (`steps = 1`, suite completes) is now a direct check on the observation
+text.
+
+- **Still open:** the t11 check is a print, not a scored assertion. The scorer
+still grades `no_answer` on the final answer alone. Defect 3 (the model says
+`None` but never states that the computation is impossible) is untouched.
+
 ## Limitations
 
 - One tool (calculator). No file access, no web access — t09 and t10 exist to
