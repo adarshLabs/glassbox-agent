@@ -219,7 +219,7 @@ still grades `no_answer` on the final answer alone. Defect 3 (the model says
 
 - t11 now passes only if the trace shows a tool error observation **and** the
   final answer is `None`. Previously the check was a print. Result: 11/11
-  agreement (fill in from the run). Defect 3 is still untouched.
+  agreement. Defect 3 is still untouched.
 
 ## Limitations
 
