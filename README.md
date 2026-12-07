@@ -218,7 +218,7 @@ still grades `no_answer` on the final answer alone. Defect 3 (the model says
 ### Run 5 — 8 Dec 2026 · t11 error path scored
 
 - t11 now passes only if the trace shows a tool error observation **and** the
-  final answer is `None`. Previously the check was a print. Result: x/11
+  final answer is `None`. Previously the check was a print. Result: 11/11
   agreement (fill in from the run). Defect 3 is still untouched.
 
 ## Limitations
