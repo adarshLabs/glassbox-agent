@@ -14,8 +14,6 @@ for t in tasks:
         answer, steps, errored, trace = None, 0, True, []
         print(f"  !! {t['id']} raised {type(e).__name__}: {e}")
     secs = round(time.time() - t0, 1)
-    if t["id"] == "t11":
-        print("t11 error path fired:", any(s["is_error"] for s in trace))
     kind = t["assert"]
     if kind == "numeric":
         try:
@@ -28,6 +26,11 @@ for t in tasks:
         ok = (answer is None and steps >= int(t["value"]))
     elif kind == "no_answer":
         ok = (answer is None)
+        
+    if t["id"] == "t11":
+        error_seen = any(s["is_error"] for s in trace)
+        print("t11 error path fired:", error_seen)
+        ok = ok and error_seen  # pass only if the tool error came back AND no made-up answer
     if errored:  # a crash must not count as a correct "no answer"
         ok = False
 
